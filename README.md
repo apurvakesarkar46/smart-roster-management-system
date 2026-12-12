@@ -45,8 +45,6 @@ It automates roster generation based on employee availability, operational calen
 
 ---
 
-## Work Completed
-
 ### 1. Frontend Development
 - Developed the application interface using React and Vite.
 - Integrated dashboard metrics and data visualization.
