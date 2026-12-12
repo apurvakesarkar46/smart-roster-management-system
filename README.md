@@ -245,6 +245,27 @@ The planned deployment architecture includes:
 Production deployment requires appropriate environment variables, database configuration and frontend-backend API connectivity.
 
 ---
+# Smart Roster Management System
+
+A Full-Stack Workforce Planning and Employee Roster Management Application.
+
+## 🌐 Live Project Links
+
+**Frontend – Live Application:**  
+https://smart-roster-management-system-cxuh.onrender.com
+
+**Backend – Live API:**  
+https://smart-roster-backend-nogd.onrender.com
+
+**Backend – Interactive API Documentation:**  
+https://smart-roster-backend-nogd.onrender.com/docs
+
+**Backend – Health Check:**  
+https://smart-roster-backend-nogd.onrender.com/api/health
+
+
+---
+
 
 ## Future Enhancements
 
