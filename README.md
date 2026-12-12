@@ -266,6 +266,96 @@ https://smart-roster-backend-nogd.onrender.com/api/health
 
 ---
 
+# Design Decisions, Implementation Approach & Trade-offs
+
+This section explains the key design decisions, implementation choices, constraints, and potential improvements considered while developing the Smart Roster Management System.
+
+## 1. Data Modelling and Relationships
+
+The system is designed around core entities such as Employees, Pods, Brands, Processes, Assignments, Leave, Holidays, and Roster Entries.
+
+The Assignment entity connects employees with the brands and processes they are responsible for. This supports both single-resource and multi-resource operations while avoiding unnecessary data duplication.
+
+This relational approach keeps workforce responsibilities flexible and allows the system to accommodate changing operational requirements.
+
+## 2. Roster Generation and Constraint Handling
+
+The roster generation process considers employee availability, approved leave, comp-off, weekly offs, public holidays, brand operating rules, and minimum staffing requirements.
+
+The scheduler prioritises available assigned employees while avoiding unnecessary allocation of the same employee across multiple processes on the same day.
+
+I chose a deterministic, rule-based scheduling approach because it is predictable, easier to understand, and simpler to validate. However, it does not guarantee a globally optimal allocation.
+
+## 3. Single-Resource and Multi-Resource Brands
+
+Staffing requirements are modelled at the brand-process assignment level rather than applying a single staffing rule to every brand.
+
+This allows single-resource brands to operate with one assigned employee, while multi-resource brands can require multiple employees or processes.
+
+This approach makes the system adaptable to different operational structures without requiring separate scheduling mechanisms for each brand type.
+
+## 4. Handling Employee Unavailability
+
+When an employee is unavailable, the scheduler excludes them from allocation based on approved leave, comp-off, or their designated weekly off.
+
+It then checks whether other assigned employees can satisfy the staffing requirement. If no suitable replacement is available, the system identifies a coverage gap rather than assigning an unavailable employee.
+
+This prioritises scheduling accuracy and operational transparency over artificially generating a complete roster.
+
+## 5. Conflicting Requirements and Insufficient Staffing
+
+The system identifies situations where available staffing falls below the required minimum and records them as critical coverage conflicts.
+
+Instead of silently accepting an incomplete schedule, it provides information about the affected date, brand, process, required staffing, and available staffing.
+
+Managers can review these conflicts and make appropriate changes before treating the roster as valid. This helps ensure that operational risks remain visible.
+
+## 6. Automation and Human Decision-Making
+
+Automation is used for repetitive activities such as roster generation, employee availability checks, and conflict detection.
+
+However, important operational decisions remain under manager control, including assignment changes, leave approvals, manual roster adjustments, and conflict resolution.
+
+This balance improves efficiency while allowing managers to account for business priorities and exceptional situations that automated rules may not fully understand.
+
+## 7. Scalability and Future Architecture
+
+The system uses a structured relational data model and separates frontend, backend, and database responsibilities.
+
+This provides a foundation for supporting additional employees, brands, processes, and scheduling rules.
+
+For larger workloads, I would consider the following improvements:
+
+- Database indexing and query optimisation.
+- Background scheduling jobs for larger roster-generation tasks.
+- Stronger role-based access control.
+- Audit history and roster version tracking.
+- An optimisation-based scheduling engine such as Google OR-Tools.
+- Automated testing and improved monitoring.
+
+These improvements would help the system handle more complex workforce requirements reliably.
+
+## 8. Improvements with an Additional Week
+
+With another week of development, I would prioritise improving scheduling intelligence, validation, and reliability.
+
+My main improvements would include:
+
+1. **Scheduling Optimisation:** Introduce an optimisation-based scheduler to balance staffing requirements, employee workload, and weekly-off fairness.
+2. **Shift Conflict Validation:** Strengthen validation to identify overlapping shifts across employee assignments.
+3. **Automated Testing:** Add tests for employee availability, leave scenarios, minimum staffing, and conflict detection.
+4. **Audit Tracking:** Maintain roster change history to improve accountability and traceability.
+5. **Conflict Resolution:** Improve the workflow for identifying coverage gaps and suggesting suitable replacement employees.
+
+These improvements would focus on operational reliability and usefulness rather than adding features purely for visual appeal.
+
+## Overall Design Philosophy
+
+My primary focus was to build a practical workforce planning system that generates understandable schedules, identifies staffing risks, and keeps managers informed.
+
+I chose a transparent, rule-based approach for the initial implementation because predictable behaviour and explainable decisions are important in operational scheduling.
+
+I have also considered the limitations of this approach and identified improvements that would help the system support more complex and large-scale workforce operations.
 
 ## Future Enhancements
 
@@ -294,7 +384,6 @@ The project demonstrates practical implementation of full-stack development, RES
 
 Computer Science & Engineering Student
 
-- **GitHub:** [apurvakesarkar46](https://github.com/apurvakesarkar46)
 - **LinkedIn:** [Apurva Kesarkar](https://linkedin.com/in/apurva-kesarkar-8004a5422)
 
 ---
