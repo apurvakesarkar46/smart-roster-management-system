@@ -357,26 +357,9 @@ I chose a transparent, rule-based approach for the initial implementation becaus
 
 I have also considered the limitations of this approach and identified improvements that would help the system support more complex and large-scale workforce operations.
 
-## Future Enhancements
-
-- Advanced roster optimization using constraint-solving algorithms.
-- Weekly-off fairness and employee preference management.
-- Automated backup resource recommendations.
-- Pod-lead approval workflows.
-- Detailed audit logs and roster version history.
-- Advanced shift-overlap validation.
-- Automated notifications and reporting.
-- Enhanced role-based access control.
 
 ---
 
-## Project Outcome
-
-The Smart Roster Management System brings workforce planning, resource allocation, leave management, automated scheduling and roster validation together in a centralized application.
-
-The project demonstrates practical implementation of full-stack development, REST API integration, relational database management, authentication, business-rule implementation and automated scheduling.
-
----
 
 ## Author
 
