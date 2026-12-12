@@ -1,0 +1,25 @@
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Frontend
+node_modules/
+dist/
+
+# Editor and logs
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: smart-roster-api
+    runtime: docker
+    rootDir: backend
+    plan: starter
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+  - type: web
+    name: smart-roster-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false

@@ -1,0 +1,13 @@
+SMART ROSTER MANAGEMENT SYSTEM
+
+1. Extract this ZIP.
+2. Open the extracted folder in VS Code.
+3. Read README.md.
+4. Backend: cd backend; py -3.11 -m venv .venv; .\.venv\Scripts\Activate.ps1; pip install -r requirements.txt; uvicorn app.main:app --reload --port 8000
+5. Frontend: open a second terminal; cd frontend; npm install; npm run dev
+6. Open http://localhost:5173
+7. Demo login: admin / Roster@123
+8. Generate a month, inspect the roster, record a leave, regenerate, and review Conflicts.
+
+Backend API docs: http://localhost:8000/docs
+The local database seeds on first backend startup. Deployment instructions are in README.md.
